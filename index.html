@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52 Things I Love About Us</title>
+<meta name="claude:search" content="An interactive anniversary gift page. A card box opens to reveal a letter, then 52 illustrated playing cards burst out, shuffle, and can be swiped through or picked at random and flipped to read a message on the back. Warm cream, brick red and navy palette with script lettering, like a love-letter deck of cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colours taken from the card designs ===== */
+:root{color-scheme:light;--bg:#f6eee4;--cream:#fdf9f3;--red:#b85a52;--red-d:#9a453e;--navy:#3b4562;--sage:#97ab83;--ink:#4a2a26;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M0 0L22 22M22 0L0 22' stroke='%23fff' stroke-opacity='.2'/%3E%3Cpath d='M11 14.6 8.4 12.2c-1.4-1.3.5-3.3 1.9-1.9l.7.7.7-.7c1.4-1.4 3.3.6 1.9 1.9z' fill='%23fff' fill-opacity='.85'/%3E%3C/svg%3E");
+--script:'Great Vibes',cursive;--sans:'Quicksand',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 30%,#fbf5ee 0%,var(--bg) 60%,#eedfce 100%) fixed;color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2.1 0 3.6 1.2 5.5 3.3C13.9 6.2 15.4 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="sprig" viewBox="0 0 120 24">
+    <path d="M10 12h36M74 12h36" stroke="#8fa47c" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <g fill="#9cb088">
+      <ellipse cx="18" cy="8.6" rx="5" ry="2.1" transform="rotate(-22 18 8.6)"/><ellipse cx="30" cy="15.4" rx="5" ry="2.1" transform="rotate(22 30 15.4)"/><ellipse cx="40" cy="8.8" rx="4.4" ry="1.9" transform="rotate(-22 40 8.8)"/>
+      <ellipse cx="102" cy="8.6" rx="5" ry="2.1" transform="rotate(22 102 8.6)"/><ellipse cx="90" cy="15.4" rx="5" ry="2.1" transform="rotate(-22 90 15.4)"/><ellipse cx="80" cy="8.8" rx="4.4" ry="1.9" transform="rotate(22 80 8.8)"/>
+    </g>
+    <circle cx="60" cy="12" r="9" fill="#f3d9d3"/>
+    <path transform="translate(53.5 5.2) scale(.54)" fill="#b85a52" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.5 5c2.1 0 3.6 1.2 5.5 3.3C13.9 6.2 15.4 5 17.5 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/>
+  </symbol>
+</svg>
+
+<!-- ================= SCENE 1: the box ================= -->
+<style>
+#intro{position:fixed;inset:0;display:grid;place-items:center;padding:24px;overflow:hidden}
+.intro-in{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.top-line{font:44px/1.05 var(--script);color:var(--red);text-align:center;margin:0}
+.box{position:relative;width:min(74vw,300px);aspect-ratio:1.42;margin-top:calc(min(74vw,300px)*.46);border:0;background:none;padding:0}
+.box-back{position:absolute;inset:0;border-radius:8px;background:var(--red-d);box-shadow:inset 0 14px 18px rgba(0,0,0,.25)}
+.box-front{position:absolute;inset:0;z-index:3;border-radius:8px;background:var(--pat) var(--red);background-size:22px;box-shadow:0 18px 30px -12px rgba(90,30,25,.45),inset 0 -6px 0 rgba(0,0,0,.08);display:grid;place-items:center;pointer-events:none}
+.label{width:80%;height:72%;background:var(--cream);border-radius:10px;box-shadow:0 0 0 4px #fff inset,0 0 0 5px #ecd9d2 inset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.label svg{width:58%;height:auto;aspect-ratio:5}
+.label b{font:400 clamp(28px,9vw,40px)/1 var(--script);color:#7a1f17}
+.label span{font:400 clamp(19px,5.6vw,25px)/1.1 var(--script);color:#7a1f17}
+.lid{position:absolute;left:-4%;top:-15%;width:108%;height:24%;z-index:4;border-radius:7px;background:var(--pat) #a94e47;background-size:22px;box-shadow:0 6px 10px -4px rgba(60,20,15,.5),inset 0 -5px 0 rgba(0,0,0,.12);pointer-events:none}
+.env{position:absolute;left:10%;top:10%;width:80%;aspect-ratio:1.55;z-index:2;border:0;padding:0;background:#fdf8f0;border-radius:5px;box-shadow:0 4px 12px rgba(60,30,20,.25);perspective:600px}
+.env::after{content:"";position:absolute;inset:0;border-radius:5px;background:#f1e3d2;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.flap{position:absolute;left:0;top:0;width:100%;height:60%;transform-origin:top;transition:transform .6s ease;z-index:2;transform-style:preserve-3d}
+.flap::before{content:"";position:absolute;inset:0;background:#f4e7d8;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 1px rgba(0,0,0,.1))}
+.seal{position:absolute;left:50%;bottom:-14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.seal svg{width:16px;height:16px;fill:#fbe9e6}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{opacity:0;transition:opacity .2s}
+.hint{font-weight:600;color:var(--red-d);letter-spacing:.02em;animation:pulse 1.6s ease-in-out infinite;min-height:1.5em;text-align:center}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+<section id="intro">
+  <div class="intro-in">
+    <p class="top-line" id="topLine"></p>
+    <button class="box" id="box" aria-label="Open the box">
+      <div class="box-back"></div>
+      <div class="env" id="env" role="button" aria-label="Open the letter">
+        <div class="flap"><div class="seal"><svg><use href="#heart"/></svg></div></div>
+      </div>
+      <div class="box-front"><div class="label"><svg><use href="#sprig"/></svg><b>52 Things</b><span>I Love About Us</span><svg><use href="#sprig"/></svg></div></div>
+      <div class="lid" id="lid"></div>
+    </button>
+    <div class="hint" id="hint">tap the box to open it</div>
+  </div>
+</section>
+
+<!-- ================= Letter ================= -->
+<style>
+#letter{position:fixed;inset:0;z-index:50;background:rgba(60,30,25,.45);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .4s}
+#letter.show{opacity:1}
+.paper{width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--cream);border-radius:6px;box-shadow:0 20px 50px rgba(40,10,5,.4);transform:translateY(40px) scale(.96);transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
+#letter.show .paper{transform:none}
+.paper img{display:block;width:100%;height:auto}
+.letter-text{padding:30px 26px 10px;font-size:17px;line-height:1.7;white-space:pre-line}
+.letter-text svg{display:block;width:120px;height:24px;margin:0 auto 14px}
+.letter-text h2{font:400 38px/1.15 var(--script);color:var(--red);margin:0 0 14px}
+.letter-close{position:sticky;bottom:0;display:flex;justify-content:center;padding:14px;background:linear-gradient(transparent,var(--cream) 40%)}
+.btn{border:0;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--red);color:#fff;font-weight:700;box-shadow:0 6px 14px -6px rgba(120,40,30,.6)}
+.btn.alt{background:var(--navy)}
+.btn.ghost{background:transparent;color:var(--red-d);box-shadow:none;border:2px solid currentColor}
+</style>
+<section id="letter" class="hidden" aria-modal="true" role="dialog" aria-label="Letter">
+  <div class="paper">
+    <div id="letterBody"></div>
+    <div class="letter-close"><button class="btn" id="closeLetter">Close the letter ♥</button></div>
+  </div>
+</section>
+
+<!-- ================= Burst / shuffle layer ================= -->
+<style>
+#fx{position:fixed;inset:0;z-index:20;pointer-events:none;--mw:min(20vw,92px)}
+.mini{position:absolute;left:50%;top:50%;width:var(--mw);aspect-ratio:210/297;margin-left:calc(var(--mw)/-2);margin-top:calc(var(--mw)*-.7071);border-radius:7%/5%;overflow:hidden;background:#fff center/cover;box-shadow:0 3px 8px rgba(60,25,20,.28);will-change:transform;container-type:inline-size}
+#choice{position:fixed;left:0;right:0;bottom:max(6vh,24px);z-index:30;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+#choice.show{opacity:1;transform:none}
+#choice p{margin:0;font:400 34px/1.1 var(--script);color:var(--red);text-align:center}
+.choice-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+<div id="fx"></div>
+<div id="choice" class="hidden">
+  <p>How do you want to read them?</p>
+  <div class="choice-row">
+    <button class="btn" data-go="swipe">Swipe through them</button>
+    <button class="btn alt" data-go="pick">Pick any card</button>
+  </div>
+</div>
+
+<!-- ================= Shared header for the two modes ================= -->
+<style>
+#bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(246,238,228,.88);backdrop-filter:blur(6px)}
+#bar h1{margin:0;font:400 28px/1 var(--script);color:var(--red);white-space:nowrap}
+.seg{display:flex;background:#ead9c7;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:38px;font-weight:700;font-size:14px;color:var(--red-d)}
+.seg button[aria-pressed=true]{background:var(--cream);box-shadow:0 2px 6px rgba(90,40,30,.18)}
+@media(max-width:400px){#bar h1{font-size:22px}.seg button{padding:8px 11px}}
+.view{opacity:0;transition:opacity .45s}
+.view.show{opacity:1}
+.foot{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px 16px 30px}
+</style>
+<header id="bar" class="hidden">
+  <h1>52 Things</h1>
+  <div class="seg" role="group" aria-label="Viewing mode">
+    <button data-go="swipe" aria-pressed="false">Swipe</button>
+    <button data-go="pick" aria-pressed="false">Pick</button>
+  </div>
+</header>
+
+<!-- ================= Card faces (shared) ================= -->
+<style>
+.card{display:block;border:0;padding:0;background:none;perspective:1400px;width:var(--cw);aspect-ratio:210/297}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.25,.5,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:5%/3.6%;overflow:hidden;background:#fff center/cover no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 30px -12px rgba(70,25,20,.45),0 2px 6px rgba(70,25,20,.15)}
+.face.b{transform:rotateY(180deg)}
+/* placeholder cards (shown until the real image exists) */
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--sans)}
+.ph.f{background:#fff;color:var(--c)}
+.ph .cn{position:absolute;left:8%;top:5%;font:700 clamp(12px,7cqw,40px)/1 Georgia,serif;text-align:center}
+.ph .cn.br{left:auto;top:auto;right:8%;bottom:5%;transform:rotate(180deg)}
+.ph .pip{font-size:clamp(20px,34cqw,180px);line-height:1}
+.ph .note{position:absolute;bottom:13%;font-size:clamp(7px,4cqw,14px);color:#a99;font-weight:600}
+.ph.b{background:var(--pat) var(--c);background-size:clamp(10px,7cqw,26px)}
+.ph.b .in{position:absolute;inset:9% 10%;background:var(--cream);border-radius:6%/4%;display:grid;place-items:center;padding:8%;text-align:center;font:400 clamp(12px,11cqw,48px)/1.15 var(--script);color:var(--c)}
+.face{container-type:inline-size}
+</style>
+
+<!-- ================= MODE A: swipe ================= -->
+<style>
+#swipe{--cw:min(80vw,calc((100dvh - 200px)*.7071),460px)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 0 6px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px 0 20px}
+.end{width:var(--cw);aspect-ratio:210/297;border-radius:5%/3.6%;background:var(--pat) var(--red);background-size:24px;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(70,25,20,.45)}
+.end div{width:82%;height:86%;background:var(--cream);border-radius:6%/4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10%}
+.end b{font:400 clamp(30px,9vw,48px)/1.1 var(--script);color:#7a1f17}
+.end span{font-weight:600;color:var(--red-d)}
+.nav{display:flex;align-items:center;justify-content:center;gap:18px}
+.nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--cream);color:var(--red);font-size:22px;font-weight:700;box-shadow:0 4px 10px rgba(90,40,30,.18)}
+.count{min-width:90px;text-align:center;font-weight:700;color:var(--red-d)}
+.tiny{text-align:center;color:#a07a70;font-size:14px;margin:6px 0 0}
+</style>
+<main id="swipe" class="view hidden">
+  <div class="track" id="track"></div>
+  <div class="nav"><button id="prev" aria-label="Previous card">‹</button><div class="count" id="count">1 / 52</div><button id="next" aria-label="Next card">›</button></div>
+  <p class="tiny">swipe sideways · tap a card to flip it</p>
+  <div class="foot"><button class="btn ghost" data-replay>↺ Open the box again</button></div>
+</main>
+
+<!-- ================= MODE B: pick ================= -->
+<style>
+#pick{padding:6px 14px 0}
+.pick-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:980px;margin:6px auto 12px;flex-wrap:wrap}
+.pick-top span{font-weight:700;color:var(--red-d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(76px,21vw),1fr));gap:12px;max-width:980px;margin:0 auto}
+.tile{position:relative;border:0;padding:0;background:none;aspect-ratio:210/297}
+.tile .face{transition:transform .2s}
+.tile:active .face{transform:scale(.96)}
+.tile.seen::after{content:"";position:absolute;right:-5px;top:-5px;width:22px;height:22px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 19s-6-3.7-7.7-7.3C3.1 9.1 4.8 6.2 7.6 6.2c1.7 0 2.9 1 4.4 2.6 1.5-1.7 2.7-2.6 4.4-2.6 2.8 0 4.5 2.9 3.3 5.5C18 15.3 12 19 12 19z'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+#ov{position:fixed;inset:0;z-index:60;background:rgba(60,30,25,.5);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transition:opacity .3s;--cw:min(80vw,calc((100dvh - 150px)*.7071),460px)}
+#ov.show{opacity:1}
+#ov .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:22px;color:var(--red)}
+#ov p{margin:0;color:#fff;font-weight:600}
+</style>
+<main id="pick" class="view hidden">
+  <div class="pick-top"><span id="seenCount">0 of 52 opened</span><button class="btn ghost" id="reshuffle">Shuffle again</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot"><button class="btn ghost" data-replay>↺ Open the box again</button></div>
+</main>
+<div id="ov" class="hidden" role="dialog" aria-modal="true" aria-label="Card">
+  <button class="x" id="ovClose" aria-label="Close">×</button>
+  <div id="ovSlot"></div>
+  <p>tap the card to flip it</p>
+</div>
+
+<style>
+#music{position:fixed;right:14px;bottom:14px;z-index:70;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--red);font-size:18px;box-shadow:0 4px 10px rgba(90,40,30,.2)}
+</style>
+<button id="music" class="hidden" aria-label="Music on or off">♪</button>
+
+<script>
+/* =====================================================================
+   SETTINGS — this is the only part you need to change
+   ===================================================================== */
+const CONFIG = {
+  total: 52,
+  // Card images go in:  fronts/1.png ... 52.png   (the picture side)
+  //                     backs/1.png  ... 52.png   (the message side)
+  // Front 1 pairs with back 1, front 2 with back 2, and so on.
+  // .png, .jpg, .jpeg or .webp all work.
+  exts: ['jpg', 'png', 'jpeg', 'webp'],
+
+  topLine: 'Happy 1st Anniversary Bibyyy',
+
+  // Your A4 letter: save it as letter.png (or .jpg).
+  // If that file is missing, this text is shown instead.
+  letterTitle: 'Happy first anniversary sayangkuu,',
+  letterText: `It’s been a year since we got together! hihi
+I feel like it’s a timeskip cause being together with you feels like time running sooo fast. Really glad to have you in my life and thank you for being so patience with me even though sometimes I can be very very annoying :(
+
+I really enjoyed doing everything together with you, even though most of the times we’re in long distance, it feels like we’re so close to each other and i really thankful for it. Thank you for making me feel loved, and hope you also feel it from me too <3
+
+This is truly one of the unexpected gifts because it didn’t turn out as I expected, I initially wanted to write it by myself, but I think my writing is so bad so I decided to change it to this instead! Hope you still like it though because it still made by one same recipe, my love for you :) Since we already have 52 weeks for this year, this is 52 things I love about us! Hope you feel the same way with me hihi
+
+I love you and I really hope to spent 100000 anniversary together with you hihi`,
+
+  // The last card in "Swipe" mode
+  endTitle: 'Happy 1st Anniversary Bibyyy',
+  endText: 'Here’s to many more years of us ♥',
+
+  // Optional: put a song in the main folder named music.mp3
+  music: 'music.mp3'
+};
+/* ===================================================================== */
+
+{
+const $ = id => document.getElementById(id);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = ms => RM ? 1 : ms;
+const rand = (a, b) => a + Math.random() * (b - a);
+const sleep = ms => new Promise(r => setTimeout(r, T(ms)));
+const SUITS = [['♥', '#b85a52'], ['♠', '#3b4562'], ['♣', '#3b4562'], ['♦', '#b85a52']];
+const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const N = CONFIG.total;
+const nums = Array.from({length: N}, (_, i) => i + 1);
+
+/* ---------- find each image (tries png, jpg, ...) ---------- */
+const cache = {};
+function resolve(path) {
+  if (!cache[path]) cache[path] = new Promise(res => {
+    let i = 0;
+    const next = () => {
+      if (i >= CONFIG.exts.length) return res(null);
+      const url = `${path}.${CONFIG.exts[i++]}`, im = new Image();
+      im.onload = () => res(url); im.onerror = next; im.src = url;
+    };
+    next();
+  });
+  return cache[path];
+}
+function placeholder(kind, n) {
+  const [s, c] = SUITS[Math.floor((n - 1) / 13) % 4], r = RANKS[(n - 1) % 13];
+  const d = document.createElement('div');
+  d.className = 'ph ' + kind; d.style.setProperty('--c', c);
+  d.innerHTML = kind === 'f'
+    ? `<div class="cn">${r}<br>${s}</div><div class="pip">${s}</div><div class="cn br">${r}<br>${s}</div><div class="note">fronts/${n}</div>`
+    : `<div class="in">Message ${n}<br><small style="font:600 .3em var(--sans);color:#a99">backs/${n}</small></div>`;
+  return d;
+}
+function face(kind, n) {
+  const d = document.createElement('div');
+  d.className = 'face ' + kind;
+  resolve(`${kind === 'f' ? 'fronts' : 'backs'}/${n}`).then(url => {
+    if (url) d.style.backgroundImage = `url("${url}")`; else d.appendChild(placeholder(kind, n));
+  });
+  return d;
+}
+function flipCard(n, lazyBack) {
+  const b = document.createElement('button');
+  b.className = 'card'; b.setAttribute('aria-label', `Card ${n}, tap to flip`);
+  const inner = document.createElement('div'); inner.className = 'inner';
+  inner.appendChild(face('f', n));
+  b.appendChild(inner);
+  b.loadBack = () => { if (!b._back) { b._back = 1; inner.appendChild(face('b', n)); } };
+  if (!lazyBack) b.loadBack();
+  b.addEventListener('click', () => { b.loadBack(); b.classList.toggle('flipped'); });
+  return b;
+}
+nums.forEach(n => resolve(`fronts/${n}`)); // start loading fronts right away
+
+/* ---------- music (optional) ---------- */
+let audio = null;
+if (CONFIG.music) {
+  audio = new Audio(CONFIG.music); audio.loop = true; audio.preload = 'auto';
+  audio.addEventListener('canplay', () => $('music').classList.remove('hidden'), {once: true});
+  audio.addEventListener('error', () => { audio = null; });
+  $('music').onclick = () => { if (!audio) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); };
+}
+
+/* ---------- intro ---------- */
+$('topLine').textContent = CONFIG.topLine;
+let stage = 'closed';
+const hint = $('hint');
+
+$('box').addEventListener('click', async e => {
+  if (stage !== 'closed') return;
+  stage = 'opening'; hint.textContent = '';
+  if (audio) audio.play().catch(() => {});
+  await $('lid').animate([
+    {transform: 'none'}, {transform: 'translate(0,-60%) rotate(-3deg)', offset: .3},
+    {transform: 'translate(40%,-330%) rotate(22deg)', opacity: 0}
+  ], {duration: T(1000), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}).finished;
+  await $('env').animate([{transform: 'none'}, {transform: 'translateY(-92%)'}],
+    {duration: T(800), easing: 'cubic-bezier(.2,.9,.3,1.15)', fill: 'forwards'}).finished;
+  hint.textContent = 'tap the letter';
+  stage = 'env';
+});
+
+$('env').addEventListener('click', async e => {
+  if (stage !== 'env') return;
+  e.stopPropagation();
+  stage = 'reading'; hint.textContent = '';
+  $('env').classList.add('open');
+  await sleep(650);
+  openLetter();
+});
+
+async function openLetter() {
+  const body = $('letterBody');
+  const url = await resolve('letter');
+  body.innerHTML = '';
+  if (url) { const im = new Image(); im.src = url; im.alt = 'Letter'; body.appendChild(im); }
+  else {
+    const t = document.createElement('div'); t.className = 'letter-text';
+    const h = document.createElement('h2'); h.textContent = CONFIG.letterTitle;
+    const p = document.createElement('div'); p.textContent = CONFIG.letterText;
+    t.innerHTML = '<svg><use href="#sprig"/></svg>'; t.append(h, p); body.appendChild(t);
+  }
+  $('letter').classList.remove('hidden');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('letter').classList.add('show')));
+}
+
+$('closeLetter').addEventListener('click', async () => {
+  $('letter').classList.remove('show');
+  await sleep(400);
+  $('letter').classList.add('hidden');
+  if (stage === 'reading') { stage = 'burst'; burst(); }
+});
+
+/* ---------- burst, mix and shuffle ---------- */
+const tf = t => `translate(${t.x}px,${t.y}px) rotate(${t.r}deg) scale(${t.s})`;
+function move(el, to, dur, delay = 0, ease = 'cubic-bezier(.2,.8,.2,1)') {
+  const from = el._t; el._t = to;
+  const a = el.animate(
+    [{transform: tf(from), opacity: from.o ?? 1}, {transform: tf(to), opacity: to.o ?? 1}],
+    {duration: T(dur), delay: RM ? 0 : delay, easing: ease, fill: 'forwards'});
+  return a.finished;
+}
+let deck = [];
+
+async function burst() {
+  const fx = $('fx');
+  const vw = innerWidth, vh = innerHeight;
+  const br = $('box').getBoundingClientRect();
+  const ox = br.left + br.width / 2 - vw / 2, oy = br.top + br.height * .3 - vh / 2;
+  const mw = Math.min(vw * .2, 92), mh = mw * 1.4142;
+  const bx = vw / 2 - mw * .55, by = vh / 2 - mh * .55;
+  const randPos = () => ({x: rand(-bx, bx), y: rand(-by, by), r: rand(-70, 70), s: 1, o: 1});
+
+  const order = [...nums].sort(() => Math.random() - .5);
+  deck = order.map((n, i) => {
+    const m = document.createElement('div');
+    m.className = 'mini'; m._n = n; m.style.zIndex = i;
+    resolve(`fronts/${n}`).then(url => {
+      if (url) m.style.backgroundImage = `url("${url}")`;
+      else m.appendChild(placeholder('f', n));
+    });
+    m._t = {x: ox, y: oy, r: 0, s: .35, o: 0};
+    m.style.transform = tf(m._t); m.style.opacity = 0;
+    fx.appendChild(m);
+    return m;
+  });
+
+  // 1. burst out of the box
+  $('intro').animate([{opacity: 1}, {opacity: 0, transform: 'scale(.92)'}], {duration: T(900), delay: T(250), fill: 'forwards'});
+  await Promise.all(deck.map((m, i) => move(m, randPos(), 900, i * 14, 'cubic-bezier(.15,.9,.25,1.12)')));
+  $('intro').classList.add('hidden');
+
+  // 2. mix them around
+  for (let round = 0; round < 2; round++)
+    await Promise.all(deck.map(m => move(m, randPos(), 700, rand(0, 160), 'cubic-bezier(.45,0,.2,1)')));
+
+  // 3. gather into one deck
+  const baseY = -Math.min(60, vh * .08);
+  await Promise.all(deck.map((m, i) => { m.style.zIndex = i; return move(m, {x: 0, y: baseY - i * .35, r: rand(-5, 5), s: 1.25}, 650, i * 10); }));
+
+  // 4. riffle shuffle twice
+  for (let k = 0; k < 2; k++) {
+    const half = Math.ceil(deck.length / 2), L = deck.slice(0, half), R = deck.slice(half);
+    await Promise.all([
+      ...L.map((m, i) => move(m, {x: -mw * .75, y: baseY - i * .35, r: -9, s: 1.25}, 320)),
+      ...R.map((m, i) => move(m, {x: mw * .75, y: baseY - i * .35, r: 9, s: 1.25}, 320))
+    ]);
+    const mixed = [];
+    for (let i = 0; i < half; i++) { mixed.push(L[i]); if (R[i]) mixed.push(R[i]); }
+    await Promise.all(mixed.map((m, i) => { m.style.zIndex = i; return move(m, {x: 0, y: baseY - i * .35, r: rand(-3, 3), s: 1.25}, 260, i * 13); }));
+    deck = mixed;
+  }
+  pickOrder = deck.map(m => m._n);
+
+  // 5. ask how to read them
+  $('choice').classList.remove('hidden');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('choice').classList.add('show')));
+  stage = 'choice';
+}
+
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) showMode(go.dataset.go);
+  if (e.target.closest('[data-replay]')) location.reload();
+});
+
+async function showMode(mode) {
+  const fromDeck = stage === 'choice';
+  stage = 'mode';
+  $('choice').classList.remove('show');
+  $('bar').classList.remove('hidden');
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === mode));
+  const show = $(mode), hide = $(mode === 'swipe' ? 'pick' : 'swipe');
+  hide.classList.add('hidden'); hide.classList.remove('show');
+  if (mode === 'swipe') buildSwipe(); else buildPick();
+  show.classList.remove('hidden');
+  scrollTo(0, 0);
+
+  if (fromDeck) {
+    const vw = innerWidth, vh = innerHeight, mw = Math.min(vw * .2, 92);
+    if (mode === 'pick') {
+      const tiles = [...$('grid').children];
+      await Promise.all(deck.map((m, i) => {
+        const r = tiles[i].getBoundingClientRect();
+        return move(m, {x: r.left + r.width / 2 - vw / 2, y: r.top + r.height / 2 - vh / 2, r: 0, s: r.width / mw, o: 1}, 650, i * 12, 'cubic-bezier(.3,.8,.3,1)');
+      }));
+    } else {
+      await Promise.all(deck.map((m, i) => move(m, {x: 0, y: rand(-30, 30), r: rand(-8, 8), s: 2.4, o: 0}, 600, (deck.length - i) * 6)));
+    }
+    $('choice').classList.add('hidden');
+    show.classList.add('show');
+    await sleep(250);
+    $('fx').innerHTML = ''; deck = [];
+  } else {
+    requestAnimationFrame(() => show.classList.add('show'));
+  }
+}
+
+/* ---------- MODE A: swipe ---------- */
+let swipeBuilt = false;
+function buildSwipe() {
+  if (swipeBuilt) return; swipeBuilt = true;
+  const track = $('track');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target._card?.loadBack(); }),
+    {root: track, rootMargin: '0px 100%'});
+  nums.forEach(n => {
+    const s = document.createElement('div'); s.className = 'slide';
+    const c = flipCard(n, true); s._card = c; s.appendChild(c); track.appendChild(s); io.observe(s);
+  });
+  const end = document.createElement('div'); end.className = 'slide';
+  end.innerHTML = '<div class="end"><div><svg width="120" height="24"><use href="#sprig"/></svg><b></b><span></span><svg width="120" height="24"><use href="#sprig"/></svg></div></div>';
+  end.querySelector('b').textContent = CONFIG.endTitle;
+  end.querySelector('span').textContent = CONFIG.endText;
+  track.appendChild(end);
+  const idx = () => track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+  const update = () => { const i = idx(); $('count').textContent = i < N ? `${i + 1} / ${N}` : '♥'; };
+  track.addEventListener('scroll', update, {passive: true});
+  const go = d => track.scrollTo({left: (idx() + d) * track.clientWidth, behavior: RM ? 'auto' : 'smooth'});
+  $('prev').onclick = () => go(-1);
+  $('next').onclick = () => go(1);
+  addEventListener('keydown', e => {
+    if ($('swipe').classList.contains('hidden')) return;
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
+  requestAnimationFrame(update);
+}
+
+/* ---------- MODE B: pick any card ---------- */
+let pickOrder = [...nums].sort(() => Math.random() - .5);
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem('love52-seen') || '[]')); } catch (e) {}
+const saveSeen = () => { try { localStorage.setItem('love52-seen', JSON.stringify([...seen])); } catch (e) {} };
+const updateSeen = () => { $('seenCount').textContent = `${seen.size} of ${N} opened`; };
+
+function buildPick() {
+  const grid = $('grid'); grid.innerHTML = '';
+  pickOrder.forEach(n => {
+    const t = document.createElement('button');
+    t.className = 'tile' + (seen.has(n) ? ' seen' : '');
+    t.setAttribute('aria-label', `Card ${n}`);
+    t.appendChild(face('f', n));
+    t.onclick = () => openBig(n, t);
+    grid.appendChild(t);
+  });
+  updateSeen();
+}
+$('reshuffle').onclick = () => { pickOrder.sort(() => Math.random() - .5); buildPick(); };
+
+let current = null;
+async function openBig(n, tile) {
+  const ov = $('ov'), slot = $('ovSlot');
+  slot.innerHTML = '';
+  const c = flipCard(n, false); slot.appendChild(c);
+  ov.classList.remove('hidden');
+  requestAnimationFrame(() => ov.classList.add('show'));
+  const a = tile.getBoundingClientRect(), b = c.getBoundingClientRect();
+  const fromT = `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px,${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${a.width / b.width})`;
+  current = {c, tile, fromT};
+  await c.animate([{transform: fromT}, {transform: 'none'}], {duration: T(480), easing: 'cubic-bezier(.2,.9,.3,1.1)'}).finished;
+  await sleep(150);
+  c.classList.add('flipped');
+  seen.add(n); saveSeen(); tile.classList.add('seen'); updateSeen();
+}
+async function closeBig() {
+  if (!current) return;
+  const {c, tile, fromT} = current; current = null;
+  if (c.classList.contains('flipped')) { c.classList.remove('flipped'); await sleep(450); }
+  const ov = $('ov');
+  ov.classList.remove('show');
+  await c.animate([{transform: 'none'}, {transform: fromT}], {duration: T(380), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}).finished;
+  ov.classList.add('hidden');
+}
+$('ovClose').onclick = closeBig;
+$('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeBig(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeBig(); });
+}
+</script>
+</body>
+</html>
